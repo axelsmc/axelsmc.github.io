@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles del Producto</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            font-family: sans-serif;
+        }
+
+        img {
+            max-width: 90%;
+            height: auto;
+            border-radius: 15px;
+            border: 3px solid #fa6eff;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #fa6eff;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+            padding: 20px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            font-size: 1.3rem;
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.05);
+            background-color: #128C7E;
+        }
+
+        .volver {
+            display: block;
+            margin-top: 30px;
+            color: #888;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="titulo-prod">Cargando...</h1>
+    <img id="img-prod" src="" alt="Producto">
+    <p id="desc-prod"></p>
+
+    <a id="btn-wsp" href="#" class="btn-whatsapp">¡Pedir este modelo por WhatsApp!</a>
+
+    <a href="index.html" class="volver">← Volver al catálogo</a>
+
+    <script>
+        const productos = {
+            1: { nombre: "Kit Decorativo Orange Chic", img: "producto1.png", desc: "Sabemos que el secreto de una casa hermosa no está en los muebles caros, sino en los detalles que una misma elige con amor. Este set no es solo decoración, es esa pieza que le da vida, calidez y orden a tu cocina, ese lugar donde preparas lo mejor para tu familia. Cada pieza está confeccionada pensando en la mujer que disfruta de tener todo impecable y con estilo. Es el toque de color y elegancia que hará que tus visitas noten, al primer vistazo, que aquí vive alguien que cuida cada rincón con dedicación. Dale a tu cocina el detalle que se merece; porque tú sabes que cuando el entorno está lindo, ¡todo se disfruta más!" },
+            2: { nombre: "LOS GUARDIANES DE LA FORTUNA", img: "producto2.png", desc: "Más que un adorno, un símbolo de bienestar para tu hogar. Estos duendes han sido creados bajo la tradición de ser los guardianes de la abundancia, ideales para invitar la prosperidad y las buenas energías a tu casa durante todo el año. Cada pieza está hecha a mano con dedicación, porque sabemos que en tu hogar los detalles cuentan y quieres rodearte de elementos que atraigan lo positivo. ¡Asegura el tuyo y permite que la abundancia encuentre su lugar en tu rincón favorito!" },
+            3: { nombre: "EL GUARDIAN DEL CAMPO", img: "producto3.png", desc: "Dale a tu cocina ese toque único que solo lo artesanal puede lograr. Este organizador no es solo para tener tus huevos a mano; es ese detalle con personalidad que transforma tu encimera y le da vida a tu espacio. Con su diseño rústico y alegre, mantiene todo en orden con un estilo auténtico que demuestra que, en tu casa, hasta lo más cotidiano tiene un toque especial. ¡Lleva a casa el encanto del campo y haz que tu cocina se sienta más tuya que nunca!" },
+            4: { nombre: "RENITOS ENCANTADOS", img: "producto4.png", desc: "La magia de la Navidad se siente en los detalles. Estos cojines no son solo un adorno, son el toque de ternura y elegancia que tu sala necesita para recibir las fiestas. Con su diseño artesanal y esos acabados dorados que iluminan cualquier espacio, son el complemento perfecto para que tu hogar se vea acogedor y lleno de espíritu navideño. Ponlos en tu sofá o en ese rincón especial y mira cómo transforman el ambiente al instante. ¡Un detalle hecho a mano para quienes saben que la Navidad se vive en cada rincón de casa!" },
+            5: { nombre: "VAQUITA PRIMAVERA PARA LICUADORA", img: "producto5.png", desc: "Tu licuadora merece estar tan linda como el resto de tu cocina. Este protector no solo evita que el polvo arruine tu electrodoméstico favorito, sino que le da ese toque de alegría y frescura que hace que todo el espacio se vea mucho más acogedor. Con un diseño alegre, colores vivos y ese toque artesanal que a ti tanto te gusta, es la pieza ideal para mantener el orden con estilo. ¡Haz que hasta el rincón más sencillo de tu cocina se vea lleno de vida y bien cuidado, tal como a ti te gusta tenerlo!" },
+            6: { nombre: "GUARDIANES DE LA ALEGRÍA", img: "producto6.png", desc: "No es solo un adorno, es el símbolo de la felicidad navideña. Estos renitos artesanales han sido creados para traer buena energía a tu hogar y llenar de ternura cada espacio. Son el detalle perfecto para quienes saben que una casa con espíritu festivo es una casa donde siempre se siente paz y alegría. ¡Haz que tu decoración destaque con este toque de magia hecho a mano!" },
+            7: { nombre: "GIRASSOL, ALEGRÍA PARA TU COCINA", img: "producto7.png", desc: "La cocina es el corazón de tu hogar, y este protector es el detalle que le faltaba para brillar. Con su diseño de girasoles, no solo mantienes tu horno impecable y libre de grasa, sino que inyectas una dosis de luz y frescura a tu espacio diario. Un accesorio artesanal que combina la utilidad que necesitas con la belleza que tanto te gusta lucir. ¡Dale a tu cocina ese toque vibrante que te hará sonreír cada vez que entres" },
+            8: { nombre: "ATARDECER TROPICAL, VISTE TU VENTANA", img: "producto8.png", desc: "Deja que tu casa respire frescura y estilo. Estas cortinas con diseño tropical no solo visten tus ventanas con elegancia, sino que transforman por completo la luz que entra a tu hogar, creando un ambiente cálido y acogedor. Son el equilibrio perfecto entre funcionalidad y diseño artesanal; una pieza pensada para quienes disfrutan de los detalles que hacen que una casa se vea impecable y llena de vida. ¡Dale un aire nuevo a tu sala con el toque de diseño que tu hogar se merece!" },
+            9: { nombre: "PRODUCTO 9", img: "producto9.png", desc: "Descripción detallada del producto 9." },
+            10: { nombre: "PRODUCTO 10", img: "producto10.png", desc: "Descripción detallada del producto 10." }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+        const p = productos[id];
+
+        if (p) {
+            document.getElementById('titulo-prod').innerText = p.nombre;
+            document.getElementById('img-prod').src = p.img;
+            document.getElementById('desc-prod').innerText = p.desc;
+            // Aquí está el número actualizado:
+            document.getElementById('btn-wsp').href = "https://wa.me/593986448002?text=Hola,%20me%20interesa%20el%20" + p.nombre;
+        } else {
+            document.getElementById('titulo-prod').innerText = "Producto no encontrado";
+        }
+    </script>
+</body>
+
+</html>
